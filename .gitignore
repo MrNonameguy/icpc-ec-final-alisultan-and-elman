@@ -1,0 +1,21 @@
+# Зависимости и сборка
+node_modules
+dist
+dist-ssr
+*.local
+
+# Логи
+logs
+*.log
+npm-debug.log*
+
+# Редакторы и ОС
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+
+# Служебные файлы автора (не публикуются)
+.versions
+publish-step.js

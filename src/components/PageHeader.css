@@ -1,0 +1,42 @@
+.page-header {
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 48px;
+  background: linear-gradient(180deg, transparent, rgba(200, 255, 46, 0.025));
+}
+
+.page-header__path {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Мигающий курсор терминала */
+.page-header__caret {
+  width: 8px;
+  height: 15px;
+  margin-left: 4px;
+  background: var(--lime);
+  animation: caret 1.1s steps(2, start) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.page-header__title {
+  max-width: 900px;
+  margin-top: 16px;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  text-transform: uppercase;
+}
+
+.page-header__subtitle {
+  max-width: 720px;
+  color: var(--text-2);
+  font-size: 1.08rem;
+}
