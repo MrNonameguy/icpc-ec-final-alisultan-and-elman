@@ -18,6 +18,11 @@ const EXTERNAL_LINKS = [
   { href: 'https://cses.fi/problemset/', label: 'CSES Problem Set' },
 ];
 
+// Чужие ассеты можно использовать только с указанием автора и лицензии
+const ASSET_CREDITS = [
+  { href: 'https://github.com/ashima/webgl-noise', label: 'GLSL Simplex noise для туманности — Ashima Arts, Stefan Gustavson, MIT' },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -60,6 +65,19 @@ export default function Footer() {
             ))}
           </ul>
         </div>
+      </div>
+
+      <div className="container footer__credits">
+        <p className="footer__heading">/ Шейдеры</p>
+        <ul className="footer__credits-list">
+          {ASSET_CREDITS.map((credit) => (
+            <li key={credit.href}>
+              <a href={credit.href} target="_blank" rel="noreferrer">
+                {credit.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="container footer__bottom mono">

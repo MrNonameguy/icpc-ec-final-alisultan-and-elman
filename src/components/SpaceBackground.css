@@ -1,0 +1,53 @@
+/* 3D-фон лежит под всем сайтом (z-index: 0), контент — над ним (z-index: 1) */
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(900px 600px at 78% 20%, rgba(98, 182, 255, 0.14), transparent 70%),
+    radial-gradient(700px 500px at 10% 90%, rgba(167, 139, 250, 0.1), transparent 70%),
+    var(--space);
+}
+
+.space-bg__canvas,
+.space-bg__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Без WebGL: звёзды нарисованы CSS-градиентами */
+.space-bg--static .space-bg__canvas {
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 60%, #cfe3ff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 15%, #ffe9c7, transparent),
+    radial-gradient(1.5px 1.5px at 55% 40%, #fff, transparent);
+  background-size: 340px 340px;
+  opacity: 0.8;
+}
+
+/* Затемнение поверх сцены: слева (где текст) всегда, а при прокрутке — по всему экрану.
+   pointer-events: none — клики проходят сквозь него к canvas */
+.space-bg__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(2, 4, 10, 0.6) 0%, rgba(2, 4, 10, 0.2) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Равномерное затемнение; --scroll от 0 до 1 задаёт SpaceBackground при прокрутке */
+.space-bg__veil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 10, 0.6);
+  opacity: var(--scroll, 0);
+}
+
+@media (max-width: 768px) {
+  .space-bg__veil {
+    background: rgba(2, 4, 10, 0.35);
+  }
+}

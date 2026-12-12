@@ -1,0 +1,43 @@
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.section-heading__row {
+  display: flex;
+  flex-wrap: wrap; /* на узком экране бейдж справа переносится на новую строку */
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.section-heading__index {
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.section-heading__title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  text-transform: uppercase;
+}
+
+.section-heading__rule {
+  flex: 1;
+  height: 1px;
+  min-width: 24px;
+  background: linear-gradient(90deg, var(--line-2), transparent);
+}
+
+.section-heading__lead {
+  max-width: 760px;
+  margin: 16px 0 0;
+  color: var(--text-2);
+}
+
+@media (max-width: 560px) {
+  .section-heading__rule {
+    display: none;
+  }
+}

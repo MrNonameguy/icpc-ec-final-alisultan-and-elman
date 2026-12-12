@@ -1,0 +1,102 @@
+.countdown {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 28px 32px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(111, 243, 255, 0.03) 14px 15px),
+    var(--panel);
+}
+
+.countdown__title {
+  margin: 14px 0 6px;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  text-transform: uppercase;
+}
+
+.countdown__meta {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.countdown__format {
+  margin: 4px 0 0;
+  color: var(--amber);
+  font-size: 0.8rem;
+}
+
+.countdown__digits {
+  display: flex;
+  gap: 4px;
+}
+
+.countdown__unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 86px;
+  padding: 10px 6px;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+}
+
+.countdown__value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px rgba(111, 243, 255, 0.35);
+}
+
+.countdown__label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.countdown__sep {
+  position: absolute;
+  right: -7px;
+  top: 14px;
+  z-index: 1;
+  color: var(--line-2);
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+}
+
+.countdown__done {
+  margin: 0;
+  color: var(--green);
+}
+
+@media (max-width: 900px) {
+  .countdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Телефон: четыре ячейки делят ширину поровну, а не по 86px */
+@media (max-width: 480px) {
+  .countdown {
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
+  .countdown__unit {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 2px;
+  }
+
+  .countdown__label {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+}

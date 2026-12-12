@@ -1,6 +1,8 @@
 .footer {
   padding-top: 56px;
-  background: var(--bg-1);
+  background: rgba(3, 7, 16, 0.6);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-top: 1px solid var(--line);
 }
 
@@ -55,7 +57,7 @@
 }
 
 .footer__list a:hover {
-  color: var(--lime);
+  color: var(--accent);
   padding-left: 6px;
 }
 
@@ -70,6 +72,30 @@
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.78rem;
+}
+
+/* Источники ассетов — мелким шрифтом над нижней строкой */
+.footer__credits {
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+.footer__credits-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+}
+
+.footer__credits-list a {
+  color: var(--text-2);
+}
+
+.footer__credits-list a:hover {
+  color: var(--accent);
 }
 
 @media (max-width: 768px) {

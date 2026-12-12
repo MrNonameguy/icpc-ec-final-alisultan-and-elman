@@ -3,10 +3,10 @@
   top: 0;
   z-index: 100;
   height: var(--header-h);
-  background: rgba(7, 9, 13, 0.8);
+  background: rgba(3, 7, 16, 0.5);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .header__inner {
@@ -90,7 +90,7 @@
   right: 12px;
   bottom: 2px;
   height: 2px;
-  background: var(--lime);
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.25s var(--ease);
 }
@@ -109,7 +109,7 @@
 }
 
 .nav__link.active .nav__index {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 /* ---------- Бургер ---------- */
@@ -164,7 +164,7 @@
     align-items: stretch;
     gap: 16px;
     padding: 12px 24px 24px;
-    background: var(--bg-1);
+    background: rgba(3, 7, 16, 0.94);
     border-bottom: 1px solid var(--line);
     opacity: 0;
     visibility: hidden;

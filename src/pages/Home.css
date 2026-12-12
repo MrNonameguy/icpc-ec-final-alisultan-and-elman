@@ -1,0 +1,304 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 64px 0 48px;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  margin: 22px 0 24px;
+  font-size: clamp(4rem, 11vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.hero__title-sub {
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: clamp(1.15rem, 2.8vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hero__lead {
+  max-width: 580px;
+  color: var(--text-2);
+  font-size: 1.1rem;
+}
+
+.hero__lead strong {
+  color: var(--text);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero__stats {
+  display: flex;
+  margin: 40px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.hero__stat {
+  flex: 1;
+  padding: 16px 16px 0 0;
+}
+
+.hero__stat + .hero__stat {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.hero__stat dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero__stat dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.hero__window {
+  min-height: 420px;
+}
+
+/* ---------- Правила ICPC: строгая сетка с линиями ---------- */
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+  list-style: none;
+}
+
+.rules__item {
+  padding: 28px 24px 24px 0;
+}
+
+.rules__item + .rules__item {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.rules__value {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rules__unit {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rules__text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+/* ---------- Путь сезона: горизонтальная шкала ---------- */
+
+.season {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Общая линия через все этапы */
+.season::before {
+  content: '';
+  position: absolute;
+  top: 37px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 12px);
+}
+
+.season__item {
+  position: relative;
+}
+
+.season__step {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.season__dot {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 8px 0 18px;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  transform: rotate(45deg);
+  transition: background 0.2s;
+}
+
+.season__item:hover .season__dot {
+  background: var(--accent);
+}
+
+.season__item:last-child .season__dot {
+  border-color: var(--amber);
+}
+
+.season__title {
+  margin: 12px 0 8px;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.season__text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+/* ---------- Оглавление ---------- */
+
+.toc {
+  display: grid;
+  border-top: 1px solid var(--line-2);
+}
+
+.toc__link {
+  display: grid;
+  grid-template-columns: 56px 1fr 1.4fr 40px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  transition: background 0.25s var(--ease), padding 0.25s var(--ease);
+}
+
+.toc__link:hover {
+  padding-left: 20px;
+  background: linear-gradient(90deg, var(--accent-dim), transparent 70%);
+}
+
+.toc__index {
+  color: var(--muted);
+}
+
+.toc__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.toc__text {
+  color: var(--text-2);
+}
+
+.toc__arrow {
+  color: var(--accent);
+  font-size: 1.3rem;
+  text-align: right;
+  transition: transform 0.25s var(--ease);
+}
+
+.toc__link:hover .toc__arrow {
+  transform: translateX(6px);
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* На узком экране «окно» к планете — над текстом */
+  .hero__window {
+    order: -1;
+    min-height: 240px;
+  }
+
+  .rules,
+  .season {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rules__item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .rules__item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .season::before {
+    display: none;
+  }
+}
+
+/* Телефон: правила в одну колонку, оглавление в две строки */
+@media (max-width: 560px) {
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules__item,
+  .rules__item + .rules__item {
+    padding: 20px 0;
+    border-left: 0;
+  }
+
+  .rules__item + .rules__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .toc__link {
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    gap: 4px 12px;
+  }
+
+  .toc__text {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .toc__arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}

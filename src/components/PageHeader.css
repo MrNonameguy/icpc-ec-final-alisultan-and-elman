@@ -2,7 +2,7 @@
   padding: 48px 0 40px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 48px;
-  background: linear-gradient(180deg, transparent, rgba(200, 255, 46, 0.025));
+  background: linear-gradient(180deg, transparent, rgba(111, 243, 255, 0.025));
 }
 
 .page-header__path {
@@ -18,7 +18,7 @@
   width: 8px;
   height: 15px;
   margin-left: 4px;
-  background: var(--lime);
+  background: var(--accent);
   animation: caret 1.1s steps(2, start) infinite;
 }
 

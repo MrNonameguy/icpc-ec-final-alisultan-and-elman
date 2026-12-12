@@ -1,12 +1,172 @@
-import PageHeader from '../components/PageHeader.jsx';
+import { Link } from 'react-router-dom';
+import CountdownTimer from '../components/CountdownTimer.jsx';
+import SectionHeading from '../components/SectionHeading.jsx';
+import Scoreboard from '../components/Scoreboard.jsx';
+import { nextContest, schedule } from '../data/schedule.js';
+import { teams } from '../data/teams.js';
+import { achievements } from '../data/achievements.js';
+import './Home.css';
 
-// Страница-заглушка: содержимое будет добавлено в следующих версиях
+// Реальные правила формата ICPC
+const ICPC_RULES = [
+  { value: '3', unit: 'студента', text: 'В команде три участника и один компьютер на всех — важно умение делить задачи.' },
+  { value: '5', unit: 'часов', text: 'Обычно 10–13 задач. Решения проверяются автоматически на закрытых тестах.' },
+  { value: '+20', unit: 'минут', text: 'Штраф за каждую неверную попытку по задаче, которую команда в итоге решила.' },
+  { value: '1', unit: 'шарик', text: 'За каждую решённую задачу команде приносят воздушный шарик цвета этой задачи.' },
+];
+
+// Путь команды по сезону ICPC
+const SEASON_PATH = [
+  { step: '01', title: 'Отбор в клубе', text: 'Внутренние контесты, по итогам формируются составы команд.', tag: 'Колледж' },
+  {
+    step: '02',
+    title: 'Kyrgyzstan Qualification Contest',
+    text: 'Отборочный этап ICPC NERC в Кыргызстане перед региональным контестом.',
+    tag: 'ICPC NERC',
+  },
+  {
+    step: '03',
+    title: 'Kyrgyzstan Regional Contest',
+    text: 'Региональный контест ICPC NERC (Северная Евразия), проходит в Бишкеке.',
+    tag: 'Бишкек',
+  },
+  { step: '04', title: 'ICPC World Finals', text: 'Финал чемпионата мира — для лучших команд регионов.', tag: 'Мир' },
+];
+
+// Оглавление сайта
+const SECTIONS = [
+  { to: '/teams', title: 'Команды', text: 'Составы, роли и профиль навыков' },
+  { to: '/training', title: 'Тренировки', text: 'Сетка занятий по уровням' },
+  { to: '/achievements', title: 'Достижения', text: 'Результаты и разборы с кодом' },
+  { to: '/roadmap', title: 'Как начать', text: 'План и Big-O калькулятор' },
+  { to: '/join', title: 'Вступить', text: 'Заявка в клуб' },
+];
+
 export default function Home() {
+  // Цифры считаются из данных, а не пишутся вручную
+  const stats = [
+    { value: teams.length, label: 'команды' },
+    { value: schedule.length, label: 'занятий / нед' },
+    { value: achievements.length, label: 'разборов' },
+  ];
+
   return (
     <>
-      <PageHeader eyebrow="В разработке" title="Главная" subtitle="Главная страница появится в следующей версии: описание ICPC и таймер до ближайшего контеста." />
-      <section className="container">
-        <p className="notice">Раздел находится в разработке 🚧</p>
+      {/* ---------- Первый экран ---------- */}
+      <section className="hero">
+        <div className="container hero__grid">
+          <div className="hero__content rise">
+            <span className="kicker">Клуб спортивного программирования</span>
+            <h1 className="hero__title">
+              ICPC
+              <span className="hero__title-sub">Инженерный колледж</span>
+            </h1>
+            <p className="hero__lead">
+              Тренируемся решать алгоритмические задачи в команде из трёх человек и готовимся к сезону{' '}
+              <strong>ICPC NERC Kyrgyzstan</strong> — отборочному и региональному контестам в Бишкеке.
+            </p>
+            <div className="hero__actions">
+              <Link to="/join" className="btn btn--primary">
+                Вступить в клуб →
+              </Link>
+              <Link to="/roadmap" className="btn btn--ghost">
+                С чего начать
+              </Link>
+            </div>
+            <dl className="hero__stats">
+              {stats.map((stat) => (
+                <div key={stat.label} className="hero__stat">
+                  <dt className="mono">{stat.label}</dt>
+                  <dd>{String(stat.value).padStart(2, '0')}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {/* Пустое «окно»: здесь сквозь страницу видна 3D-планета на фоне */}
+          <div className="hero__window" aria-hidden="true" />
+        </div>
+      </section>
+
+      <div className="container">
+        <CountdownTimer
+          targetDate={nextContest.date}
+          title={nextContest.title}
+          place={nextContest.place}
+          format={nextContest.format}
+        />
+      </div>
+
+      {/* ---------- Монитор ---------- */}
+      <section className="container section">
+        <SectionHeading
+          index="01"
+          title="Живой монитор контеста"
+          lead="Так выглядит таблица результатов ICPC. Прокрути время ползунком или нажми «Повтор», чтобы увидеть, как менялись места; включи заморозку последнего часа, как на настоящем контесте."
+          aside={<span className="status status--info">Демо</span>}
+        />
+        <Scoreboard />
+      </section>
+
+      {/* ---------- Правила ---------- */}
+      <section className="container section">
+        <SectionHeading
+          index="02"
+          title="Формат ICPC"
+          lead="International Collegiate Programming Contest — командная олимпиада по программированию для студентов, которая проводится с 1970-х годов."
+        />
+        <ul className="rules">
+          {ICPC_RULES.map((rule) => (
+            <li key={rule.unit} className="rules__item">
+              <p className="rules__value">
+                {rule.value}
+                <span className="rules__unit mono">{rule.unit}</span>
+              </p>
+              <p className="rules__text">{rule.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Путь сезона ---------- */}
+      <section className="container section">
+        <SectionHeading
+          index="03"
+          title="Путь сезона"
+          aside={
+            <a className="chip" href="https://olymp.krsu.kg/regionals/regionals" target="_blank" rel="noreferrer">
+              olymp.krsu.kg ↗
+            </a>
+          }
+        />
+        <ol className="season">
+          {SEASON_PATH.map((item) => (
+            <li key={item.step} className="season__item">
+              <span className="season__step mono">{item.step}</span>
+              <span className="season__dot" aria-hidden="true" />
+              <span className="chip">{item.tag}</span>
+              <h3 className="season__title">{item.title}</h3>
+              <p className="season__text">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ---------- Оглавление ---------- */}
+      <section className="container section">
+        <SectionHeading index="04" title="Разделы" />
+        <nav className="toc" aria-label="Разделы сайта">
+          {SECTIONS.map((section, index) => (
+            <Link key={section.to} to={section.to} className="toc__link">
+              <span className="toc__index mono">{String(index + 1).padStart(2, '0')}</span>
+              <span className="toc__title">{section.title}</span>
+              <span className="toc__text">{section.text}</span>
+              <span className="toc__arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          ))}
+        </nav>
       </section>
     </>
   );
