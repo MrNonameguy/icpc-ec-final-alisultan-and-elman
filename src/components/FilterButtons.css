@@ -1,0 +1,45 @@
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line-2);
+  background: var(--bg-1);
+}
+
+.segmented__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.segmented__btn:last-child {
+  border-right: 0;
+}
+
+.segmented__btn:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.segmented__btn--active,
+.segmented__btn--active:hover {
+  color: #050607;
+  background: var(--accent);
+}
+
+.segmented__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

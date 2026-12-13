@@ -34,3 +34,12 @@ export const schedule = [
   { id: 9, day: 'Суббота', start: '10:00', end: '15:00', level: 'advanced', topic: 'Виртуальный контест в формате ICPC (архив Kyrgyzstan Regional)', room: 'Аудитория: TODO', coach: 'Тренер: Имя Фамилия' }, // TODO: заменить на реальные данные
   { id: 10, day: 'Суббота', start: '15:30', end: '17:00', level: 'intermediate', topic: 'Разбор виртуального контеста', room: 'Аудитория: TODO', coach: 'Тренер: Имя Фамилия' }, // TODO: заменить на реальные данные
 ];
+
+// Типичный план одного занятия (блок «Как проходит занятие»)
+export const lessonFormat = [
+  { time: '00:00', text: 'Теория: новая тема или алгоритм' },
+  { time: '00:15', text: 'Практика: задачи по теме на Codeforces / CSES' },
+  { time: '01:15', text: 'Разбор решений и типичных ошибок' },
+  { time: '01:30', text: 'Upsolving — дорешивание дома' },
+];
+

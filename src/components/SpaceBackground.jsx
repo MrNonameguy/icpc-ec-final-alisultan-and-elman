@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { ACESFilmicToneMapping, PerspectiveCamera, Scene, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
 import { createSpace } from '../three/space.js';
 import { createStations } from '../three/stations.js';
+import { createDecor } from '../three/decor.js';
 import { disposeObject, isWebGLAvailable } from '../three/utils.js';
 import './SpaceBackground.css';
 
@@ -58,7 +59,8 @@ export default function SpaceBackground() {
     // Каждая «часть» сцены умеет update(dt, time, camera) и dispose()
     const space = createSpace(scene, { pixelRatio, starScale: isMobile ? 0.55 : 1 });
     const stations = createStations(scene);
-    const parts = [space, stations];
+    const decor = createDecor(scene, stations);
+    const parts = [space, stations, decor];
 
     // Где должна быть камера для текущей страницы
     const getView = (aspect) => stations.viewFor(pathRef.current, aspect);

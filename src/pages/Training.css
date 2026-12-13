@@ -1,0 +1,71 @@
+.training-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.training-toolbar__stat {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.84rem;
+}
+
+.session-details {
+  margin-top: 20px;
+  animation: rise 0.35s var(--ease);
+}
+
+.session-details__title {
+  margin: 14px 0 18px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+.session-details__meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.session-details__meta dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.session-details__meta dd {
+  margin: 4px 0 0;
+}
+
+.lesson-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 24px;
+  padding: 0;
+  border-top: 2px solid var(--accent);
+  list-style: none;
+}
+
+.lesson-flow__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 0 0;
+}
+
+.lesson-flow__time {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .session-details__meta,
+  .lesson-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
