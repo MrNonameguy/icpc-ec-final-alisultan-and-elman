@@ -1,24 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ACESFilmicToneMapping, PerspectiveCamera, Scene, SRGBColorSpace, Vector3, WebGLRenderer } from 'three';
 import { createSpace } from '../three/space.js';
+import { createStations } from '../three/stations.js';
 import { disposeObject, isWebGLAvailable } from '../three/utils.js';
 import './SpaceBackground.css';
 
 const BASE_FOV = 50;
-
-// Пока планет нет, камера смотрит в открытый космос
-const DEFAULT_VIEW = { position: new Vector3(0, 0, 30), target: new Vector3(0, 0, 0) };
 const WARP_FOV = 24; // насколько расширяется угол обзора на пике перелёта
 const GUIDE_RATE = 2.6; // как быстро «направляющая точка» уходит к цели — даёт плавный разгон
 const STIFFNESS = 9; // «жёсткость пружины», которой камера тянется за направляющей точкой
 const DAMPING = 2 * Math.sqrt(STIFFNESS) * 0.92; // затухание чуть меньше критического — мягкая остановка без рывка
 
 // Глобальный 3D-фон сайта: полноэкранный <canvas> за всеми страницами.
-// Камера медленно «дышит» среди туманности.
+// При смене вкладки камера ныряет по дуге вниз, к планете следующей ступени каскада.
 export default function SpaceBackground() {
   const mountRef = useRef(null);
   const veilRef = useRef(null);
+  const { pathname } = useLocation();
+  // Адрес храним в ref: анимация читает его каждый кадр без перезапуска сцены
+  const pathRef = useRef(pathname);
   const [isSupported] = useState(isWebGLAvailable);
+
+  useEffect(() => {
+    pathRef.current = pathname;
+  }, [pathname]);
 
   // Чем ниже прокручена страница, тем темнее фон — длинный текст читается легче.
   // Меняем стиль напрямую, без setState, чтобы не перерисовывать компонент на каждый скролл.
@@ -51,10 +57,11 @@ export default function SpaceBackground() {
 
     // Каждая «часть» сцены умеет update(dt, time, camera) и dispose()
     const space = createSpace(scene, { pixelRatio, starScale: isMobile ? 0.55 : 1 });
-    const parts = [space];
+    const stations = createStations(scene);
+    const parts = [space, stations];
 
     // Где должна быть камера для текущей страницы
-    const getView = () => DEFAULT_VIEW;
+    const getView = (aspect) => stations.viewFor(pathRef.current, aspect);
 
     const resize = () => {
       const width = mount.clientWidth;

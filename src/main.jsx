@@ -7,6 +7,7 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
 // Глобальные стили подключаем до компонентов, чтобы стили компонентов могли их переопределять
 import './index.css';
+import './styles/animations.css';
 import App from './App.jsx';
 
 // Точка входа: монтируем React-приложение в <div id="root">

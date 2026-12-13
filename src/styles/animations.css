@@ -1,0 +1,166 @@
+/* =========================================================
+   Анимации появления контента — только CSS, без JavaScript.
+   При переходе на вкладку React монтирует новую страницу, и анимации
+   проигрываются заново: шапка, блоки и карточки плавно проявляются
+   с лёгким подъёмом по очереди (каскад через animation-delay).
+   Видимость по умолчанию — обычная (opacity: 1): анимация только
+   «проигрывает» переход к ней, поэтому ничего не может остаться невидимым.
+   fill-mode: backwards — стартовый кадр действует во время задержки, а после
+   окончания анимация отпускает элемент, и hover-эффекты карточек работают.
+   ========================================================= */
+
+:root {
+  /* мягкое торможение в конце движения (ease-out-quint) */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Более длинный и плавный подъём для блоков и карточек */
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes grow-radar {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* ---------- Шапка страницы: строки появляются по очереди ---------- */
+.page-header .container > * {
+  animation: fade-up 0.9s var(--ease-soft) backwards;
+}
+
+.page-header .container > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.page-header .container > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.page-header .container > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.page-header .container > :nth-child(n + 5) {
+  animation-delay: 0.32s;
+}
+
+/* ---------- Блоки страницы и карточки: каскад сразу при открытии ---------- */
+.main > section,
+.main > div {
+  animation: soft-rise 1s var(--ease-soft) backwards;
+  animation-delay: 0.18s;
+}
+
+.main > section:nth-of-type(2) {
+  animation-delay: 0.3s;
+}
+
+.main > section:nth-of-type(n + 3) {
+  animation-delay: 0.42s;
+}
+
+.main section :is(.panel, .team-card) {
+  animation: soft-rise 0.9s var(--ease-soft) backwards;
+  animation-delay: 0.3s;
+}
+
+.main section :is(.panel, .team-card):nth-child(2) {
+  animation-delay: 0.39s;
+}
+
+.main section :is(.panel, .team-card):nth-child(3) {
+  animation-delay: 0.48s;
+}
+
+.main section :is(.panel, .team-card):nth-child(4) {
+  animation-delay: 0.57s;
+}
+
+.main section :is(.panel, .team-card):nth-child(n + 5) {
+  animation-delay: 0.66s;
+}
+
+/* ---------- Радар навыков «вырастает» из центра ---------- */
+/* transform-box: view-box — центр масштаба совпадает с центром SVG (осью диаграммы) */
+.radar__profile {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: grow-radar 1s var(--ease) backwards;
+  animation-delay: 0.55s;
+}
+
+/* ---------- Полосы и столбики растут от нуля ---------- */
+.result-row__bar span {
+  transform-origin: left center;
+  animation: grow-x 1s var(--ease) backwards;
+  animation-delay: 0.5s;
+}
+
+.results-chart__bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow-y 0.9s var(--ease) backwards;
+  animation-delay: 0.45s;
+}
+
+.roadmap-progress__segments span {
+  transform-origin: left center;
+  animation: grow-x 0.5s var(--ease) backwards;
+}
+
+.roadmap-progress__segments span:nth-child(2) { animation-delay: 0.3s; }
+.roadmap-progress__segments span:nth-child(3) { animation-delay: 0.36s; }
+.roadmap-progress__segments span:nth-child(4) { animation-delay: 0.42s; }
+.roadmap-progress__segments span:nth-child(5) { animation-delay: 0.48s; }
+.roadmap-progress__segments span:nth-child(6) { animation-delay: 0.54s; }
+.roadmap-progress__segments span:nth-child(7) { animation-delay: 0.6s; }
+.roadmap-progress__segments span:nth-child(8) { animation-delay: 0.66s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header .container > *,
+  .main > section,
+  .main > div,
+  .main section :is(.panel, .team-card),
+  .radar__profile,
+  .result-row__bar span,
+  .results-chart__bar,
+  .roadmap-progress__segments span {
+    animation: none;
+  }
+}

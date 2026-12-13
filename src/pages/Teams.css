@@ -1,0 +1,57 @@
+.teams-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-2);
+  list-style: none;
+}
+
+.roles__item {
+  padding: 24px 24px 8px 0;
+}
+
+.roles__item + .roles__item {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.roles__key {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.roles__title {
+  margin: 10px 0 8px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.roles__text {
+  color: var(--text-2);
+}
+
+@media (max-width: 960px) {
+  .teams-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .roles {
+    grid-template-columns: 1fr;
+  }
+
+  .roles__item + .roles__item {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}

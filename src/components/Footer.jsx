@@ -21,6 +21,8 @@ const EXTERNAL_LINKS = [
 // Чужие ассеты можно использовать только с указанием автора и лицензии
 const ASSET_CREDITS = [
   { href: 'https://github.com/ashima/webgl-noise', label: 'GLSL Simplex noise для туманности — Ashima Arts, Stefan Gustavson, MIT' },
+  { href: 'https://www.solarsystemscope.com/textures/', label: 'Текстуры планет — Solar System Scope, CC BY 4.0 (по данным NASA)' },
+  { href: 'https://threejs.org/', label: '3D-движок Three.js, MIT — модели ракеты и графа собраны из его примитивов' },
 ];
 
 export default function Footer() {
@@ -68,7 +70,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer__credits">
-        <p className="footer__heading">/ Шейдеры</p>
+        <p className="footer__heading">/ Шейдеры и текстуры</p>
         <ul className="footer__credits-list">
           {ASSET_CREDITS.map((credit) => (
             <li key={credit.href}>

@@ -1,37 +1,13 @@
 import { Link } from 'react-router-dom';
 import CountdownTimer from '../components/CountdownTimer.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
+import InfoTooltip from '../components/InfoTooltip.jsx';
 import Scoreboard from '../components/Scoreboard.jsx';
 import { nextContest, schedule } from '../data/schedule.js';
 import { teams } from '../data/teams.js';
 import { achievements } from '../data/achievements.js';
+import { icpcRules, seasonPath } from '../data/icpc.js';
 import './Home.css';
-
-// Реальные правила формата ICPC
-const ICPC_RULES = [
-  { value: '3', unit: 'студента', text: 'В команде три участника и один компьютер на всех — важно умение делить задачи.' },
-  { value: '5', unit: 'часов', text: 'Обычно 10–13 задач. Решения проверяются автоматически на закрытых тестах.' },
-  { value: '+20', unit: 'минут', text: 'Штраф за каждую неверную попытку по задаче, которую команда в итоге решила.' },
-  { value: '1', unit: 'шарик', text: 'За каждую решённую задачу команде приносят воздушный шарик цвета этой задачи.' },
-];
-
-// Путь команды по сезону ICPC
-const SEASON_PATH = [
-  { step: '01', title: 'Отбор в клубе', text: 'Внутренние контесты, по итогам формируются составы команд.', tag: 'Колледж' },
-  {
-    step: '02',
-    title: 'Kyrgyzstan Qualification Contest',
-    text: 'Отборочный этап ICPC NERC в Кыргызстане перед региональным контестом.',
-    tag: 'ICPC NERC',
-  },
-  {
-    step: '03',
-    title: 'Kyrgyzstan Regional Contest',
-    text: 'Региональный контест ICPC NERC (Северная Евразия), проходит в Бишкеке.',
-    tag: 'Бишкек',
-  },
-  { step: '04', title: 'ICPC World Finals', text: 'Финал чемпионата мира — для лучших команд регионов.', tag: 'Мир' },
-];
 
 // Оглавление сайта
 const SECTIONS = [
@@ -104,6 +80,28 @@ export default function Home() {
           title="Живой монитор контеста"
           lead="Так выглядит таблица результатов ICPC. Прокрути время ползунком или нажми «Повтор», чтобы увидеть, как менялись места; включи заморозку последнего часа, как на настоящем контесте."
           aside={<span className="status status--info">Демо</span>}
+          info={
+            <InfoTooltip title="Как читать монитор ICPC">
+              <p>
+                Строка — команда, столбец — задача (A, B, C…). Выше стоит тот, кто решил <b>больше задач</b>, а при
+                равенстве — у кого <b>меньше штрафное время</b>.
+              </p>
+              <ul>
+                <li><code className="tip-ok">+</code> — задача принята с первой попытки;</li>
+                <li><code className="tip-ok">+1</code> — принята, но перед этим была 1 неверная попытка;</li>
+                <li><code className="tip-bad">−3</code> — 3 неверные попытки, задача пока не решена;</li>
+                <li><code className="tip-wait">?1</code> — посылка во время заморозки: результат скрыт.</li>
+              </ul>
+              <p>
+                <b>Штраф</b> считается только по решённым задачам: минута, на которой задачу приняли, плюс 20 минут за
+                каждую неверную попытку до этого.
+              </p>
+              <p>
+                <b>Заморозка:</b> за последний час монитор перестаёт обновляться — видно лишь, что команда что-то
+                отправила. Итоговые места раскрывают на церемонии закрытия.
+              </p>
+            </InfoTooltip>
+          }
         />
         <Scoreboard />
       </section>
@@ -116,7 +114,7 @@ export default function Home() {
           lead="International Collegiate Programming Contest — командная олимпиада по программированию для студентов, которая проводится с 1970-х годов."
         />
         <ul className="rules">
-          {ICPC_RULES.map((rule) => (
+          {icpcRules.map((rule) => (
             <li key={rule.unit} className="rules__item">
               <p className="rules__value">
                 {rule.value}
@@ -140,7 +138,7 @@ export default function Home() {
           }
         />
         <ol className="season">
-          {SEASON_PATH.map((item) => (
+          {seasonPath.map((item) => (
             <li key={item.step} className="season__item">
               <span className="season__step mono">{item.step}</span>
               <span className="season__dot" aria-hidden="true" />
