@@ -14,7 +14,7 @@ const SECTIONS = [
   { to: '/teams', title: 'Команды', text: 'Составы, роли и профиль навыков' },
   { to: '/training', title: 'Тренировки', text: 'Сетка занятий по уровням' },
   { to: '/achievements', title: 'Достижения', text: 'Результаты и разборы с кодом' },
-  { to: '/roadmap', title: 'Как начать', text: 'План и Big-O калькулятор' },
+  { to: '/roadmap', title: 'Как начать', text: 'План, Big-O калькулятор, рейтинг' },
   { to: '/join', title: 'Вступить', text: 'Заявка в клуб' },
 ];
 

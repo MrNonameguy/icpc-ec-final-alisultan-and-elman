@@ -1,0 +1,106 @@
+.rating {
+  padding: 0;
+}
+
+.rating__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+
+.rating__search input {
+  width: 300px;
+  max-width: 100%;
+  padding: 10px 14px 10px 36px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background:
+    no-repeat 12px 50% / 14px
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23697587' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E"),
+    var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.rating__search input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* Горизонтальная прокрутка таблицы на узких экранах */
+.rating__scroll {
+  overflow-x: auto;
+}
+
+.rating__table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.rating__table th,
+.rating__table td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rating__table th {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.rating__table tbody tr {
+  transition: background 0.15s;
+}
+
+.rating__table tbody tr:hover {
+  background: var(--panel-2);
+}
+
+.rating__sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.rating__sort:hover {
+  color: var(--accent);
+}
+
+.rating__num {
+  font-weight: 700;
+}
+
+.rating__rank {
+  color: var(--text-2);
+  font-size: 0.86rem;
+}
+
+.rating__empty {
+  padding: 20px 0;
+  text-align: center;
+}
+
+.rating__note {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 0.82rem;
+}
+
+.rating__note code {
+  color: var(--accent);
+}

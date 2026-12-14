@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.jsx';
 import InfoTooltip from '../components/InfoTooltip.jsx';
 import RoadmapStep from '../components/RoadmapStep.jsx';
 import BigOChecker from '../components/BigOChecker.jsx';
+import RatingTable from '../components/RatingTable.jsx';
 import { platforms, roadmap } from '../data/roadmap.js';
 import { loadFromStorage, saveToStorage } from '../utils/storage.js';
 import './Roadmap.css';
@@ -100,6 +101,10 @@ export default function Roadmap() {
         </div>
       </section>
 
+      <section className="container section">
+        <SectionHeading index="04" title="Рейтинг Codeforces" />
+        <RatingTable />
+      </section>
     </>
   );
 }
