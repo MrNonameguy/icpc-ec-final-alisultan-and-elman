@@ -1,0 +1,118 @@
+.code-tabs {
+  border: 1px solid var(--line-2);
+  background: #06080b;
+}
+
+.code-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+}
+
+.code-tabs__tabs {
+  display: flex;
+}
+
+.code-tabs__tab {
+  position: relative;
+  padding: 11px 18px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.code-tabs__tab:hover {
+  color: var(--text);
+}
+
+.code-tabs__tab--active {
+  color: var(--text);
+  background: #06080b;
+}
+
+.code-tabs__tab--active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.code-tabs__file {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.code-tabs__copy {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.code-tabs__copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.code-tabs__copy--done,
+.code-tabs__copy--done:hover {
+  border-color: var(--green);
+  color: #03150d;
+  background: var(--green);
+}
+
+.code-tabs__code {
+  margin: 0;
+  padding: 14px 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.code-line {
+  display: block;
+  padding-right: 16px;
+}
+
+.code-line:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.code-line__num {
+  display: inline-block;
+  width: 44px;
+  padding-right: 14px;
+  color: #3a4555;
+  text-align: right;
+  user-select: none;
+}
+
+.code-line__text {
+  color: #d5dde8;
+  white-space: pre;
+}
+
+/* Цвета токенов */
+.tok-keyword { color: #ff7ab8; }
+.tok-string { color: #c8ff2e; }
+.tok-number { color: #ffb020; }
+.tok-comment { color: #5c6878; font-style: italic; }
+.tok-func { color: #3ee0ff; }

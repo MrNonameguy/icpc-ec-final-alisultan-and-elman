@@ -7,6 +7,7 @@ import Home from './pages/Home.jsx';
 import Teams from './pages/Teams.jsx';
 import Training from './pages/Training.jsx';
 import Achievements from './pages/Achievements.jsx';
+import AchievementDetail from './pages/AchievementDetail.jsx';
 import Roadmap from './pages/Roadmap.jsx';
 import Join from './pages/Join.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/teams" element={<Teams />} />
             <Route path="/training" element={<Training />} />
             <Route path="/achievements" element={<Achievements />} />
+            <Route path="/achievements/:id" element={<AchievementDetail />} />
             <Route path="/roadmap" element={<Roadmap />} />
             <Route path="/join" element={<Join />} />
             {/* Любой неизвестный адрес → страница 404 */}

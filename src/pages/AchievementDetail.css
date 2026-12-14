@@ -1,0 +1,224 @@
+.detail-back {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+.detail-missing {
+  padding-top: 80px;
+  text-align: center;
+}
+
+.detail-missing h1 {
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.detail-facts__item {
+  padding: 18px 18px 18px 0;
+}
+
+.detail-facts__item + .detail-facts__item {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.detail-facts__item dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.detail-facts__item dd {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ---------- Рабочая область задач ---------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.workspace__problems {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+}
+
+.problem-tab {
+  display: grid;
+  grid-template-columns: 34px 1fr 10px;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.problem-tab:hover {
+  background: var(--panel-2);
+}
+
+.problem-tab--active {
+  background: var(--bg-1);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.problem-tab__letter {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-2);
+  font-weight: 700;
+}
+
+.problem-tab--active .problem-tab__letter {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.problem-tab__title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.problem-tab__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.problem-tab__dot--solved { background: var(--green); }
+.problem-tab__dot--upsolved { background: var(--amber); }
+.problem-tab__dot--unsolved { background: var(--red); }
+
+.workspace__problem {
+  min-width: 0;
+  padding: 24px;
+  animation: rise 0.35s var(--ease);
+}
+
+.workspace__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace__title {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+}
+
+.workspace__idea {
+  margin: 18px 0 20px;
+  color: var(--text-2);
+}
+
+/* ---------- Низ страницы ---------- */
+
+.detail-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.lessons {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: var(--text-2);
+}
+
+.lessons li::marker {
+  content: '› ';
+  color: var(--accent);
+}
+
+.detail-nav {
+  display: grid;
+  gap: 12px;
+}
+
+.detail-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-weight: 700;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.detail-nav__link:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.detail-nav__link--next {
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace__problems {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .problem-tab {
+    grid-template-columns: 30px auto 8px;
+    flex-shrink: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .problem-tab--active {
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+
+  .detail-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-facts__item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .detail-facts__item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .detail-bottom {
+    grid-template-columns: 1fr;
+  }
+}
