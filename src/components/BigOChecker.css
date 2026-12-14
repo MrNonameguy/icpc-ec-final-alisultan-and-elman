@@ -1,0 +1,180 @@
+.bigo {
+  display: grid;
+  gap: 24px;
+}
+
+.bigo__controls {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bigo__label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bigo__value {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bigo__range {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  background: linear-gradient(90deg, var(--accent) var(--fill), var(--line-2) var(--fill));
+  cursor: pointer;
+}
+
+.bigo__range::-webkit-slider-thumb {
+  width: 18px;
+  height: 28px;
+  appearance: none;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+}
+
+.bigo__range::-moz-range-thumb {
+  width: 14px;
+  height: 24px;
+  background: var(--accent);
+  border: 3px solid var(--bg);
+  border-radius: 0;
+}
+
+.bigo__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.bigo__preset {
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.bigo__preset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bigo__options {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.bigo__budget {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.84rem;
+}
+
+.bigo__body {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.bigo__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bigo__table th,
+.bigo__table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.bigo__table thead th {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.bigo__table tbody th {
+  display: grid;
+  grid-template-columns: 10px auto;
+  gap: 2px 10px;
+  align-items: center;
+}
+
+.bigo__swatch {
+  grid-row: span 2;
+  width: 10px;
+  height: 10px;
+}
+
+.bigo__example {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.bigo__row {
+  transition: background 0.25s;
+}
+
+.bigo__row--tle {
+  background: rgba(255, 77, 94, 0.04);
+}
+
+.bigo__row--tle .mono:not(.muted) {
+  color: var(--text-2);
+}
+
+.bigo__chart {
+  width: 100%;
+  height: auto;
+}
+
+.bigo__axis {
+  fill: #697587;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.bigo__tle {
+  fill: #ff4d5e;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bigo__note {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 1000px) {
+  .bigo__controls,
+  .bigo__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bigo__table {
+    display: block;
+    overflow-x: auto;
+  }
+}

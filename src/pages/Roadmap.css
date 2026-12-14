@@ -1,0 +1,76 @@
+.roadmap-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 520px;
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 0.9rem;
+}
+
+.roadmap-progress__segments {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.roadmap-progress__segments span {
+  flex: 1;
+  height: 10px;
+  background: var(--line);
+  transform: skewX(-20deg);
+  transition: background 0.3s;
+}
+
+.roadmap-progress__segments span.is-done {
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(46, 229, 157, 0.5);
+}
+
+.roadmap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.platform {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.platform__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.platform__text {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.platform__url {
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 1000px) {
+  .platforms {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .platforms {
+    grid-template-columns: 1fr;
+  }
+}

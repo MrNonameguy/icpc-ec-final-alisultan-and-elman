@@ -1,0 +1,143 @@
+.roadmap-step {
+  display: grid;
+  /* minmax(0, 1fr) — колонка не растягивается длинным содержимым на телефоне */
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+
+.roadmap-step__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Вертикальная «шина», соединяющая шаги */
+.roadmap-step__rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--line);
+}
+
+.roadmap-step--done .roadmap-step__rail::before {
+  background: var(--green);
+}
+
+.roadmap-step__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 22px;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.roadmap-step--done .roadmap-step__node {
+  border-color: var(--green);
+  background: var(--green);
+  color: #03150d;
+}
+
+.roadmap-step__body {
+  margin-bottom: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: border-color 0.3s;
+}
+
+.roadmap-step:hover .roadmap-step__body {
+  border-color: var(--line-2);
+}
+
+.roadmap-step--done .roadmap-step__body {
+  border-color: rgba(46, 229, 157, 0.35);
+}
+
+.roadmap-step__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.roadmap-step__title {
+  margin: 0;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  hyphens: auto; /* длинные русские слова переносятся по слогам (lang="ru") */
+  overflow-wrap: break-word;
+}
+
+.roadmap-step__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: 0.78rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.roadmap-step__check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.roadmap-step__text {
+  color: var(--text-2);
+}
+
+.roadmap-step__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.roadmap-step__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px dashed var(--line);
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.roadmap-step__links a:hover {
+  text-decoration: underline;
+}
+
+/* Телефон: узкая «шина» и компактная карточка шага */
+@media (max-width: 480px) {
+  .roadmap-step {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .roadmap-step__node {
+    width: 34px;
+    height: 34px;
+  }
+
+  .roadmap-step__body {
+    padding: 18px 16px;
+  }
+
+  .roadmap-step__title {
+    font-size: 0.98rem;
+  }
+}
