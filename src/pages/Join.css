@@ -1,0 +1,192 @@
+.join-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 32px;
+  align-items: start;
+}
+
+.join-form {
+  display: grid;
+  gap: 24px;
+  padding: 32px;
+}
+
+.join-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.join-form__levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.join-form__levels legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+/* Радио-кнопки уровня — как выбираемые плитки */
+.radio {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  background: var(--bg-1);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.radio:hover {
+  border-color: var(--text-2);
+}
+
+.radio:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.radio input,
+.checkbox input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.join-form__levels--error .radio {
+  border-color: rgba(255, 77, 94, 0.6);
+}
+
+.join-form__levels .field__error {
+  grid-column: 1 / -1;
+}
+
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.join-form__agree {
+  display: grid;
+  gap: 6px;
+}
+
+.join-form__submit {
+  justify-self: start;
+  min-width: 240px;
+}
+
+.join-form__note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- Боковая панель ---------- */
+
+.join-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  display: grid;
+  gap: 20px;
+}
+
+.join-aside__steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line-2);
+  list-style: none;
+}
+
+.join-aside__steps li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 0 0 20px 20px;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.join-aside__steps li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  transform: rotate(45deg);
+}
+
+/* ---------- Экран успеха ---------- */
+
+.join-success {
+  padding-top: 64px;
+}
+
+.join-success__card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+  border-color: rgba(46, 229, 157, 0.5);
+}
+
+.join-success__card h1 {
+  margin-top: 20px;
+  text-transform: uppercase;
+}
+
+.join-success__count {
+  font-size: 0.86rem;
+}
+
+.join-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+  .join-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .join-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .join-form {
+    padding: 22px;
+  }
+
+  .join-form__grid,
+  .join-form__levels {
+    grid-template-columns: 1fr;
+  }
+
+  .join-form__submit {
+    justify-self: stretch;
+  }
+}
