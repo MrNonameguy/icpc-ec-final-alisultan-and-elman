@@ -20,3 +20,6 @@ Thumbs.db
 .versions
 publish-step.js
 elman-pack.zip
+
+.vercel
+.env*
