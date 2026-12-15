@@ -1,6 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import Logo from './Logo.jsx';
+import {
+  armSoundFromPreference,
+  installClickSounds,
+  isSoundEnabled,
+  isSoundSupported,
+  subscribeSound,
+  toggleSound,
+} from '../utils/soundEngine.js';
 import './Header.css';
 
 // Пункты навигации — массив, который рендерится через .map()
@@ -10,6 +18,7 @@ const NAV_ITEMS = [
   { to: '/training', label: 'Тренировки' },
   { to: '/achievements', label: 'Достижения' },
   { to: '/roadmap', label: 'Как начать' },
+  { to: '/race', label: 'Гонка ракет' },
 ];
 
 export default function Header() {
@@ -25,6 +34,19 @@ export default function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Звук: состояние живёт в soundEngine, компонент только подписывается на него
+  const soundOn = useSyncExternalStore(subscribeSound, isSoundEnabled, () => false);
+
+  // Клик-звуки для всех кнопок и ссылок + «пробуждение» звука, если он был включён раньше
+  useEffect(() => {
+    const removeClicks = installClickSounds();
+    const disarm = armSoundFromPreference();
+    return () => {
+      removeClicks();
+      disarm();
+    };
+  }, []);
+
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -37,6 +59,22 @@ export default function Header() {
             <span className="logo__sub">Инженерный колледж</span>
           </span>
         </Link>
+
+        {isSoundSupported() && (
+          <button
+            type="button"
+            className={`sound-toggle mono ${soundOn ? 'sound-toggle--on' : ''}`}
+            aria-pressed={soundOn}
+            onClick={toggleSound}
+          >
+            <span className="sound-toggle__bars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            Звук: {soundOn ? 'ВКЛ' : 'ВЫКЛ'}
+          </button>
+        )}
 
         <button
           type="button"

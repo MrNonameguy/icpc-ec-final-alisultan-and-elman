@@ -1,0 +1,50 @@
+.code-display {
+  margin: 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  color: #4b5666;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  white-space: pre;
+}
+
+.code-display__char {
+  transition: color 0.08s, background-color 0.08s;
+}
+
+.code-display__char.is-done {
+  color: #e6edf5;
+}
+
+/* Курсор — мигающий блок цвета акцента (мигает, только пока идёт заезд) */
+.code-display__char.is-current {
+  color: var(--bg);
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(111, 243, 255, 0.6);
+}
+
+.code-display--active .code-display__char.is-current {
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+/* Неверное нажатие: символ подсвечен красным, пока не нажата верная клавиша */
+.code-display .code-display__char.is-wrong {
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 0 16px rgba(255, 93, 108, 0.75);
+  animation: wrong-pulse 0.25s ease-out;
+}
+
+@keyframes cursor-blink {
+  50% {
+    color: var(--accent);
+    background: transparent;
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+}
+
+@keyframes wrong-pulse {
+  from {
+    transform: scale(1.35);
+  }
+}

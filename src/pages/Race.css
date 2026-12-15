@@ -1,0 +1,349 @@
+.race {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* ---------- Настройки ---------- */
+
+.race__settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 32px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.race__label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.race__start {
+  min-width: 180px;
+  margin-left: auto;
+}
+
+/* ---------- HUD поверх 3D-сцены ---------- */
+
+.hud-standings {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+}
+
+.hud-standings li {
+  display: grid;
+  grid-template-columns: 26px 4px 90px 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(7, 9, 13, 0.78);
+  border-left: 2px solid transparent;
+  transition: transform 0.3s var(--ease);
+}
+
+.hud-standings li.is-player {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+.hud-standings i {
+  height: 14px;
+}
+
+.hud-standings__pos {
+  color: var(--muted);
+}
+
+.hud-standings__pct {
+  text-align: right;
+}
+
+.hud-speed {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  justify-items: end;
+  padding: 8px 14px;
+  background: rgba(7, 9, 13, 0.78);
+}
+
+.hud-speed__value {
+  color: var(--accent);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 20px rgba(111, 243, 255, 0.45);
+}
+
+.hud-speed__unit {
+  color: var(--text-2);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+}
+
+.hud-speed__sub {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.hud-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.hud-center--count {
+  color: var(--accent);
+  font-size: clamp(4rem, 14vw, 8rem);
+  font-weight: 800;
+  text-shadow: 0 0 40px rgba(111, 243, 255, 0.7);
+  animation: count-pop 1s var(--ease) infinite;
+}
+
+@keyframes count-pop {
+  from {
+    opacity: 0.2;
+    transform: translate(-50%, -50%) scale(1.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.hud-center--result {
+  display: grid;
+  gap: 4px;
+  padding: 20px 32px;
+  background: rgba(7, 9, 13, 0.85);
+  border: 1px solid var(--accent);
+  animation: rise 0.4s var(--ease);
+}
+
+.hud-center__kicker {
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.hud-center__place {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hud-center__stats {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.hud-center__stats strong {
+  color: var(--amber);
+}
+
+/* Мини-карта: полоса трассы с точками участников */
+.hud-minimap {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 16px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hud-minimap::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 0;
+  width: 4px;
+  height: 16px;
+  background: repeating-linear-gradient(180deg, #fff 0 4px, #000 4px 8px);
+}
+
+.hud-minimap__dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s linear;
+}
+
+.hud-minimap__dot.is-player {
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* ---------- Редактор с кодом ---------- */
+
+.race__editor {
+  border: 1px solid var(--line-2);
+  background: #06080b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Во время заезда редактор подсвечен: клавиатура «слушается» глобально */
+.race__editor--live {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.race__editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+  font-size: 0.85rem;
+}
+
+.race__editor-bar .btn {
+  margin-left: auto;
+}
+
+.race__hint {
+  margin: 0;
+  padding: 0 24px 16px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.race__hint--warn {
+  color: var(--amber);
+}
+
+/* ---------- Рекорды ---------- */
+
+.race-records__scroll {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+.race-records {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+}
+
+.race-records th,
+.race-records td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.race-records th {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.race-records__wpm {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.race-records__clear {
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .race__start {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .hud-standings li {
+    grid-template-columns: 22px 4px 64px 34px;
+    gap: 5px;
+    padding: 3px 6px;
+    font-size: 0.68rem;
+  }
+
+  .hud-speed__value {
+    font-size: 1.8rem;
+  }
+
+  .race__snippet {
+    display: none;
+  }
+}
+
+/* ---------- Подсказка «зачем» в шапке ---------- */
+.race__why {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- Надпись «комбо» — вспыхивает и тает ---------- */
+.hud-combo {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  color: var(--amber);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 0 24px rgba(255, 179, 71, 0.8);
+  pointer-events: none;
+  animation: combo-flash 1.3s var(--ease) forwards;
+}
+
+@keyframes combo-flash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-combo {
+    animation: none;
+    transform: translateX(-50%);
+  }
+}

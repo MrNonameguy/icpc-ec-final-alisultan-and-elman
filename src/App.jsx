@@ -16,6 +16,9 @@ import NotFound from './pages/NotFound.jsx';
 // сначала появляется текст страницы, а космос дорисовывается следом
 const SpaceBackground = lazy(() => import('./components/SpaceBackground.jsx'));
 
+// У игры своя 3D-сцена — её код загружается отдельным файлом только на /race
+const Race = lazy(() => import('./pages/Race.jsx'));
+
 // Корневой компонент: 3D-фон, каркас (шапка + контент + подвал) и таблица маршрутов
 export default function App() {
   return (
@@ -36,6 +39,14 @@ export default function App() {
             <Route path="/achievements/:id" element={<AchievementDetail />} />
             <Route path="/roadmap" element={<Roadmap />} />
             <Route path="/join" element={<Join />} />
+            <Route
+              path="/race"
+              element={
+                <Suspense fallback={<p className="container page-loading mono">Загрузка космической гонки…</p>}>
+                  <Race />
+                </Suspense>
+              }
+            />
             {/* Любой неизвестный адрес → страница 404 */}
             <Route path="*" element={<NotFound />} />
           </Routes>

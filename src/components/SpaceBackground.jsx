@@ -4,7 +4,9 @@ import { ACESFilmicToneMapping, PerspectiveCamera, Scene, SRGBColorSpace, Vector
 import { createSpace } from '../three/space.js';
 import { createStations } from '../three/stations.js';
 import { createDecor } from '../three/decor.js';
+import { createInteraction } from '../three/interaction.js';
 import { disposeObject, isWebGLAvailable } from '../three/utils.js';
+import { playWhoosh } from '../utils/soundEngine.js';
 import './SpaceBackground.css';
 
 const BASE_FOV = 50;
@@ -60,7 +62,8 @@ export default function SpaceBackground() {
     const space = createSpace(scene, { pixelRatio, starScale: isMobile ? 0.55 : 1 });
     const stations = createStations(scene);
     const decor = createDecor(scene, stations);
-    const parts = [space, stations, decor];
+    const interaction = createInteraction({ canvas: renderer.domElement, camera, scene, decor, stations });
+    const parts = [space, stations, decor, interaction];
 
     // Где должна быть камера для текущей страницы
     const getView = (aspect) => stations.viewFor(pathRef.current, aspect);
@@ -102,6 +105,8 @@ export default function SpaceBackground() {
 
     const animate = (now) => {
       frameId = requestAnimationFrame(animate);
+      // На странице гонки работает своя 3D-сцена — фон отдыхает
+      if (pathRef.current === '/race') return;
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       const time = now / 1000;
@@ -111,6 +116,7 @@ export default function SpaceBackground() {
         // Новая цель — начинается перелёт
         goal.copy(view.position);
         flightDistance = base.distanceTo(goal);
+        if (flightDistance > 20 && !reducedMotion) playWhoosh(); // звук гиперпрыжка (если звук включён)
       }
 
       if (reducedMotion) {
@@ -143,6 +149,7 @@ export default function SpaceBackground() {
 
       camera.position.copy(base).add(arc);
       if (!reducedMotion) camera.position.y += Math.sin(time * 0.35) * 0.35; // лёгкое «дыхание» невесомости
+      camera.position.add(interaction.parallax);
       camera.lookAt(lookTarget);
 
       for (const part of parts) part.update(dt, time, camera);
