@@ -9,6 +9,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import './styles/animations.css';
 import App from './App.jsx';
+import './styles/responsive.css';
 
 // Точка входа: монтируем React-приложение в <div id="root">
 createRoot(document.getElementById('root')).render(

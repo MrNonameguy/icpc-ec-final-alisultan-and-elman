@@ -1,0 +1,141 @@
+/* =========================================================
+   Финальная полировка адаптивности
+   Контрольные ширины: 375px (телефон), 768px (планшет), 1280px+ (десктоп).
+   Подключается последним (см. main.jsx), поэтому уточняет стили
+   компонентов, не трогая их собственные файлы.
+   ========================================================= */
+
+/* ---------- Мобильные: убираем синюю вспышку при тапе ---------- */
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Широкие экраны 1280px+ ---------- */
+@media (min-width: 1280px) {
+  .container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .section {
+    padding-top: 96px;
+  }
+
+  .hero {
+    padding-top: 72px;
+  }
+}
+
+/* ---------- Планшет 768px и уже ---------- */
+@media (max-width: 768px) {
+  .section {
+    padding-top: 56px;
+  }
+
+  .section-heading__lead {
+    max-width: none;
+  }
+
+  /* Кнопки героя растягиваются на всю ширину ряда */
+  .hero__actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .detail-nav {
+    flex-direction: column;
+  }
+
+  .detail-nav__link--next {
+    text-align: left;
+  }
+}
+
+/* ---------- Телефон 480px и уже (контрольная ширина 375px) ---------- */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .section {
+    padding-top: 44px;
+  }
+
+  .page-header__title {
+    font-size: 2rem;
+  }
+
+  .page-header__path {
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  .hero__stats {
+    gap: 12px;
+  }
+
+  .hero__stat {
+    min-width: 0;
+  }
+
+  .countdown__value {
+    font-size: 1.6rem;
+  }
+
+  /* Таблицы, расписание и код скроллятся внутри своих блоков,
+     а не растягивают страницу */
+  .sb-scroll,
+  .timetable-scroll,
+  .rating__scroll,
+  .race-records__scroll,
+  .code-tabs__code {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sb-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sb-controls__range {
+    flex-basis: 100%;
+  }
+
+  .bigo__presets {
+    flex-wrap: wrap;
+  }
+
+  .code-tabs__bar {
+    flex-wrap: wrap;
+  }
+
+  .code-tabs__copy {
+    margin-left: auto;
+  }
+
+  .race__settings {
+    gap: 12px;
+  }
+
+  .btn {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* ---------- Пользователь просит меньше анимаций ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
