@@ -198,8 +198,17 @@
 
 /* ---------- Переключатель звука ---------- */
 
-.sound-toggle {
+/* Кнопка «Звук» и шестерёнка громкости — одна группа */
+.sound-controls {
+  position: relative;
   order: 3; /* на компьютере — справа от навигации */
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.sound-toggle {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -260,16 +269,193 @@
   }
 }
 
+/* ---------- Шестерёнка и панель громкости ---------- */
+.sound-gear {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.4s var(--ease);
+}
+
+.sound-gear:hover,
+.sound-gear:focus-visible,
+.sound-gear--open {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.sound-gear--open {
+  transform: rotate(60deg);
+}
+
+.volume-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 14px;
+  width: min(280px, calc(100vw - 24px));
+  padding: 16px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background:
+    linear-gradient(160deg, rgba(111, 243, 255, 0.1), transparent 45%),
+    rgba(8, 14, 28, 0.94);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 24px rgba(111, 243, 255, 0.12);
+  animation: volume-in 0.2s ease-out;
+}
+
+@keyframes volume-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.volume-panel__title {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.volume-panel__row {
+  display: grid;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.volume-panel__label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.volume-panel__value {
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.volume-panel__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Ползунок: светящаяся заполненная часть слева от бегунка (--fill задаётся из React) */
+.volume-panel input[type='range'] {
+  width: 100%;
+  height: 6px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--fill, 50%), rgba(140, 200, 255, 0.18) var(--fill, 50%));
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.volume-panel input[type='range']::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #04111c;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(111, 243, 255, 0.7);
+  -webkit-appearance: none;
+}
+
+.volume-panel input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #04111c;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(111, 243, 255, 0.7);
+}
+
+.volume-panel input[type='range']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 @media (max-width: 1180px) {
-  .sound-toggle {
+  .sound-controls {
     order: 0; /* на телефоне — между логотипом и бургером */
     margin-left: auto;
   }
 }
 
 @media (max-width: 400px) {
+  .sound-controls {
+    gap: 4px;
+  }
+
   .sound-toggle {
     padding: 0 9px;
     font-size: 0.64rem;
+  }
+
+  .sound-gear {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ---------- Плотная шапка на ноутбуках (1181–1360px) ----------
+   Рядом с кнопкой «Звук» появилась шестерёнка громкости — чтобы пункты меню
+   не переносились на две строки, слегка уменьшаем отступы */
+@media (min-width: 1181px) {
+  .nav__link,
+  .nav__cta,
+  .logo__sub {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1360px) {
+  .header__inner {
+    gap: 12px;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+
+  .nav__link {
+    padding: 8px 8px;
+  }
+}
+
+/* Совсем узкие телефоны (320–360px): короче кнопка звука и без подписи логотипа */
+@media (max-width: 360px) {
+  .sound-toggle__word,
+  .logo__sub {
+    display: none;
+  }
+}
+
+/* На узких экранах панель громкости — во всю ширину шапки (справа от неё ещё бургер) */
+@media (max-width: 480px) {
+  .sound-controls {
+    position: static;
+  }
+
+  .volume-panel {
+    left: 12px;
+    right: 12px;
+    width: auto;
   }
 }

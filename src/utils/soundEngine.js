@@ -16,15 +16,43 @@
 // =========================================================
 
 const STORAGE_KEY = 'icpc-sound';
+const MUSIC_KEY = 'icpc-sound-music';
+const SFX_KEY = 'icpc-sound-sfx';
+const DEFAULT_VOLUME = 0.8; // громко «из коробки» — рассчитано на колонки в аудитории
+// Во сколько раз шины громче исходных уровней (до 1 → эмбиент ≈ ×2,5, эффекты ≈ ×2,4).
+// От перегруза защищает компрессор-лимитер на общем выходе.
+const MUSIC_BOOST = 1;
+const SFX_BOOST = 2.7;
 const listeners = new Set();
 
 let ctx = null;
 let master = null; // общая громкость: плавно уводим в 0 при выключении
 let sfxBus = null;
+let musicBus = null; // громкость фоновой музыки (эмбиента)
 let echoSend = null; // вход линии эха: сюда эффекты отправляют часть сигнала
 let ambient = null; // узлы фонового пэда
 let enabled = false;
 let noiseBuffer = null;
+let musicVolume = readVolume(MUSIC_KEY);
+let sfxVolume = readVolume(SFX_KEY);
+
+// Громкость 0…1 из localStorage (по умолчанию DEFAULT_VOLUME)
+function readVolume(key) {
+  try {
+    const value = Number.parseFloat(window.localStorage.getItem(key));
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : DEFAULT_VOLUME;
+  } catch {
+    return DEFAULT_VOLUME;
+  }
+}
+
+function saveVolume(key, value) {
+  try {
+    window.localStorage.setItem(key, String(value));
+  } catch {
+    // localStorage недоступен (приватный режим) — громкость просто не запомнится
+  }
+}
 
 function readPreference() {
   try {
@@ -65,10 +93,20 @@ function ensureContext() {
   ctx = new AudioContextClass();
   master = ctx.createGain();
   master.gain.value = 0;
-  master.connect(ctx.destination);
+  // Компрессор-лимитер на выходе: громкие пики мягко прижимаются, звук не «хрипит»
+  const limiter = ctx.createDynamicsCompressor();
+  limiter.threshold.value = -10;
+  limiter.knee.value = 8;
+  limiter.ratio.value = 12;
+  limiter.attack.value = 0.003;
+  limiter.release.value = 0.25;
+  master.connect(limiter).connect(ctx.destination);
   sfxBus = ctx.createGain();
-  sfxBus.gain.value = 0.9;
+  sfxBus.gain.value = sfxVolume * SFX_BOOST;
   sfxBus.connect(master);
+  musicBus = ctx.createGain();
+  musicBus.gain.value = musicVolume * MUSIC_BOOST;
+  musicBus.connect(master);
 
   // Космическое эхо: задержка → фильтр → обратно в задержку через feedback.
   // Фильтр в петле срезает верха, поэтому каждый следующий повтор глуше.
@@ -85,7 +123,7 @@ function ensureContext() {
   echoSend.connect(delay);
   delay.connect(damping);
   damping.connect(feedback).connect(delay);
-  damping.connect(echoReturn).connect(master);
+  damping.connect(echoReturn).connect(sfxBus); // эхо — часть эффектов, громкость общая с SFX
 
   // Секунда белого шума — из неё делаются «whoosh» и щелчки
   noiseBuffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
@@ -103,14 +141,14 @@ function startAmbient() {
   const now = ctx.currentTime;
   const out = ctx.createGain();
   out.gain.setValueAtTime(0, now);
-  out.gain.linearRampToValueAtTime(0.16, now + 4); // медленное появление
+  out.gain.linearRampToValueAtTime(0.4, now + 4); // медленное появление (было 0.16 — слишком тихо для аудитории)
 
   const filter = ctx.createBiquadFilter();
   filter.type = 'lowpass';
   filter.frequency.value = 420;
   filter.Q.value = 0.7;
   filter.connect(out);
-  out.connect(master);
+  out.connect(musicBus);
 
   // LFO: раз в ~14 секунд фильтр приоткрывается и закрывается
   const lfo = ctx.createOscillator();
@@ -169,6 +207,36 @@ export function setSoundEnabled(value) {
   }
   savePreference(enabled);
   listeners.forEach((listener) => listener());
+}
+
+// ---------- Громкость музыки и эффектов (0…1) ----------
+// Плавно (за ~50 мс) меняем усиление шины, чтобы не было щелчков
+function applyVolume(bus, value) {
+  if (!ctx || !bus) return;
+  bus.gain.cancelScheduledValues(ctx.currentTime);
+  bus.gain.setTargetAtTime(value, ctx.currentTime, 0.05);
+}
+
+export function setMusicVolume(value) {
+  musicVolume = Math.min(1, Math.max(0, Number(value) || 0));
+  applyVolume(musicBus, musicVolume * MUSIC_BOOST);
+  saveVolume(MUSIC_KEY, musicVolume);
+  listeners.forEach((listener) => listener());
+}
+
+export function setSfxVolume(value) {
+  sfxVolume = Math.min(1, Math.max(0, Number(value) || 0));
+  applyVolume(sfxBus, sfxVolume * SFX_BOOST);
+  saveVolume(SFX_KEY, sfxVolume);
+  listeners.forEach((listener) => listener());
+}
+
+export function getMusicVolume() {
+  return musicVolume;
+}
+
+export function getSfxVolume() {
+  return sfxVolume;
 }
 
 export function toggleSound() {
