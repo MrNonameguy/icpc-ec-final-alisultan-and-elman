@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import './Timetable.css';
 
 const DAY_START = 10 * 60; // 10:00 — начало сетки, в минутах
@@ -22,22 +23,46 @@ export default function Timetable({ days, sessions, levelsById, highlight, selec
   const hours = [];
   for (let m = DAY_START; m < DAY_END; m += 60) hours.push(m);
 
+  // Текущее время обновляется раз в 30 секунд, чтобы линия «сейчас» двигалась
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const timerId = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(timerId);
+  }, []);
+
   // Линия «сейчас», если сегодня день занятий и время попадает в сетку
-  const now = new Date();
   const todayIndex = now.getDay() - 1; // getDay(): 0 — воскресенье, 1 — понедельник
+  const isClubDay = todayIndex >= 0 && todayIndex < days.length;
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  const showNow = todayIndex >= 0 && todayIndex < days.length && nowMinutes >= DAY_START && nowMinutes < DAY_END;
+  const showNow = isClubDay && nowMinutes >= DAY_START && nowMinutes < DAY_END;
+  const nowLabel = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const rowCount = (DAY_END - DAY_START) / SLOT;
 
   return (
     <div className="timetable-scroll">
-      <div className="timetable" style={{ '--rows': (DAY_END - DAY_START) / SLOT, '--days': days.length }}>
+      <div className="timetable" style={{ '--rows': rowCount, '--days': days.length }}>
         <span className="timetable__corner mono">время</span>
         {days.map((day, i) => (
-          <span key={day} className="timetable__day mono" style={{ gridColumn: i + 2 }} title={day}>
+          <span
+            key={day}
+            className={`timetable__day mono ${i === todayIndex ? 'timetable__day--today' : ''}`}
+            style={{ gridColumn: i + 2 }}
+            title={i === todayIndex ? `${day} — сегодня` : day}
+          >
             {SHORT_DAYS[i]}
             <span className="timetable__day-full">{day}</span>
+            {i === todayIndex && <span className="timetable__today-badge">сегодня</span>}
           </span>
         ))}
+
+        {/* Лёгкая подсветка сегодняшнего столбца */}
+        {isClubDay && (
+          <span
+            className="timetable__today-col"
+            style={{ gridColumn: todayIndex + 2, gridRow: `2 / ${rowCount + 2}` }}
+            aria-hidden="true"
+          />
+        )}
 
         {/* Подписи часов и горизонтальные линии */}
         {hours.map((m) => (
@@ -55,9 +80,14 @@ export default function Timetable({ days, sessions, levelsById, highlight, selec
             style={{
               gridColumn: todayIndex + 2,
               gridRow: Math.floor(rowFor(nowMinutes)),
+              // Сдвиг внутри 15-минутной строки — линия стоит точно на текущей минуте
+              '--offset': ((nowMinutes - DAY_START) % SLOT) / SLOT,
             }}
-            aria-label="Сейчас"
-          />
+            role="img"
+            aria-label={`Сейчас ${nowLabel}`}
+          >
+            <span className="timetable__now-label mono">сейчас · {nowLabel}</span>
+          </span>
         )}
 
         {/* Занятия */}
